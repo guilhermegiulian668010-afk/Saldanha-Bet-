@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saldanha Bet - 2026</title>
+    <style>
+        :root {
+            --bg-principal: #09090b;
+            --bg-card: #14141b;
+            --bg-input: #1e1e27;
+            --cor-primaria: #e20646;
+            --cor-primaria-hover: #b80538;
+            --texto-claro: #ffffff;
+            --texto-mutado: #8c8c9e;
+            --borda: #262636;
+            --sucesso: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            padding-bottom: 90px;
+            overflow-x: hidden;
+        }
+
+        /* --- TELA DE CARREGAMENTO (SPLASH SCREEN) --- */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+
+        .loading-logo {
+            max-width: 200px;
+            height: auto;
+        }
+
+        .icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            vertical-align: middle;
+        }
+
+        /* --- ESTILOS DO BANNER SUPERIOR --- */
+        .top-banner-container {
+            width: 100%;
+            display: block;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #000;
+        }
+        
+        .top-banner-media {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        
+
+        header {
+            background-color: var(--bg-card);
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--cor-primaria);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 19px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo span { color: var(--cor-primaria); }
+
+        .auth-buttons { display: flex; gap: 10px; }
+
+        .btn-auth {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-entrar {
+            background-color: transparent;
+            color: var(--texto-claro);
+            border: 1px solid var(--borda);
+        }
+
+        .btn-cadastrar {
+            background-color: var(--cor-primaria);
+            color: var(--texto-claro);
+        }
+
+        .btn-cadastrar:hover { background-color: var(--cor-primaria-hover); }
+
+        .user-logged-info {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-input);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            border: 1px solid var(--borda);
+        }
+
+        .user-logged-info .username { font-weight: 700; color: var(--cor-primaria); }
+
+       /* --- SISTEMA DO CARROSSEL CORRIGIDO --- */
+        .carousel-container {
+            margin: 16px;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--borda);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%; /* Mudado para 100% para suportar qualquer quantidade de imagens */
+        }
+
+        .carousel-slide {
+            flex: 0 0 100%; /* Garante que cada slide ocupe exatamente 100% da largura do contêiner */
+            width: 100%;
+            background-color: #000;
+        }
+
+        .carousel-media {
+            width: 100%;
+            height: auto;
+            max-height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.35);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background-color: var(--cor-primaria);
+            width: 16px;
+            border-radius: 4px;
+        }
+/* --- CONTAINER DOS PATROCINADORES --- */
+        .patrocinador-container {
+            margin: 0 16px 16px 16px; /* Mantém o alinhamento lateral igual ao do carrossel */
+            border-radius: 14px;      /* Mesma curvatura de borda do carrossel */
+            overflow: hidden;
+            border: 1px solid var(--borda); /* Mesma borda sutil do resto do site */
+            background-color: var(--bg-card);
+        }
+
+        .patrocinador-media {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 0 16px;
+            animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 20px 0 14px 0;
+            color: var(--texto-claro);
+        }
+
+        .sticky-groups-nav {
+            position: sticky;
+            top: 55px;
+            background-color: var(--bg-principal);
+            z-index: 90;
+            padding: 10px 0;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+        .sticky-groups-nav::-webkit-scrollbar {
+            display: none;
+        }
+        .group-nav-btn {
+            background-color: var(--bg-card);
+            color: var(--texto-mutado);
+            border: 1px solid var(--borda);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .group-nav-btn.active {
+            background-color: var(--cor-primaria);
+            color: var(--texto-claro);
+            border-color: var(--cor-primaria);
+        }
+
+        .date-section {
+            margin-bottom: 24px;
+        }
+
+        .date-header {
+            background-color: #1a1a24;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #ffffff;
+            border-left: 4px solid var(--cor-primaria);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .date-header span {
+            font-size: 11px;
+            color: var(--texto-mutado);
+            text-transform: uppercase;
+        }
+
+        .match-card {
+            background-color: var(--bg-card);
+            padding: 18px;
+            border-radius: 14px;
+            border: 1px solid var(--borda);
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .match-info {
+            text-align: center;
+            font-size: 11px;
+            color: var(--texto-mutado);
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .match-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .team {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-weight: 700;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .team-flag {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            object-fit: cover;
+            border: 2px solid var(--borda);
+        }
+
+        .palpite-inputs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .score-input {
+            width: 44px;
+            height: 44px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            color: var(--texto-claro);
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .score-input:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+        }
+
+        .match-vs {
+            font-size: 12px;
+            color: var(--cor-primaria);
+            font-weight: 900;
+        }
+
+        .btn-salvar {
+            width: 100%;
+            background: linear-gradient(180deg, var(--bg-input) 0%, #17171e 100%);
+            color: var(--texto-claro);
+            border: 1px solid var(--borda);
+            padding: 11px;
+            border-radius: 10px;
+            margin-top: 14px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-salvar:hover {
+            border-color: var(--cor-primaria);
+            background: rgba(226, 6, 70, 0.08);
+        }
+
+        .groups-grid { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 24px; 
+        }
+        .group-container { 
+            background-color: var(--bg-card); 
+            border: 1px solid var(--borda); 
+            border-radius: 14px; 
+            padding: 16px;
+            scroll-margin-top: 120px;
+        }
+        .group-header { font-size: 14px; font-weight: 800; color: #ffffff; margin-bottom: 12px; padding-bottom: 6px; }
+        
+        /* Estrutura de Tabela Corrigida */
+        .table-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 4px; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 13px; }
+        .table-row.header-row { font-weight: 800; color: var(--texto-mutado); text-transform: uppercase; font-size: 11px; border-bottom: 1px solid var(--borda); }
+        
+        .col-pos { width: 30px; font-weight: 700; }
+        .col-team { flex: 1; display: flex; align-items: center; gap: 8px; font-weight: 600; min-width: 0; }
+        .col-p { width: 25px; text-align: center; color: var(--texto-mutado); }
+        .col-wdl { width: 55px; text-align: center; color: var(--texto-mutado); font-size: 12px; }
+        .col-gd { width: 35px; text-align: center; color: var(--texto-mutado); }
+        .col-pts { width: 35px; text-align: right; font-weight: 700; }
+
+        .table-flag { width: 20px; height: 14px; object-fit: cover; border-radius: 2px; flex-shrink: 0; }
+        
+        .tag-eliminado {
+            background-color: var(--cor-primaria);
+            color: white;
+            font-size: 9px;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-left: 6px;
+            flex-shrink: 0;
+            display: inline-block;
+            letter-spacing: 0.3px;
+        }
+
+        /* --- NOVOS ESTILOS DO SISTEMA DE PARTIDAS --- */
+        .match-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .match-day-section {
+            scroll-margin-top: 120px;
+        }
+        .match-item-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .match-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--texto-mutado);
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .match-item-status {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background-color: var(--bg-input);
+        }
+        .match-item-status.encerrada {
+            color: var(--texto-mutado);
+        }
+        .match-item-status.agendada {
+            color: #f59e0b;
+        }
+        .match-item-teams {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .match-item-team-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .match-item-team-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .match-item-flag {
+            width: 24px;
+            height: 16px;
+            object-fit: cover;
+            border-radius: 2px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .match-item-flag-placeholder {
+            width: 24px;
+            height: 16px;
+            background-color: var(--bg-input);
+            border: 1px dashed var(--borda);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: var(--texto-mutado);
+            font-weight: bold;
+        }
+        .match-item-score {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--texto-mutado);
+        }
+        .match-item-winner {
+            color: var(--texto-claro);
+        }
+        .match-item-winner .match-item-score {
+            color: var(--texto-claro);
+        }
+        .match-item-winner::after {
+            content: ' ◄';
+            font-size: 10px;
+            color: var(--texto-claro);
+            margin-left: 6px;
+        }
+        .match-item-score-container {
+            display: flex;
+            align-items: center;
+        }
+        .match-item-footer {
+            font-size: 11px;
+            color: var(--texto-mutado);
+            border-top: 1px solid rgba(255,255,255,0.03);
+            padding-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            width: 100%;
+            max-width: 420px;
+            border-radius: 16px;
+            border: 1px solid var(--borda);
+            padding: 26px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+        .modal-header h3 { font-size: 21px; font-weight: 800; }
+        .btn-close-modal { background: none; border: none; color: var(--texto-mutado); font-size: 26px; cursor: pointer; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 11px; color: var(--texto-mutado); margin-bottom: 6px; text-transform: uppercase; font-weight: 700; }
+        .form-control { width: 100%; background-color: var(--bg-input); border: 1px solid var(--borda); padding: 13px; border-radius: 10px; color: var(--texto-claro); font-size: 14px; }
+        .btn-submit { width: 100%; background-color: var(--cor-primaria); color: var(--texto-claro); border: none; padding: 15px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 12px; }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-card);
+            display: flex;
+            justify-content: space-around;
+            padding: 14px 0;
+            border-top: 1px solid var(--borda);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            color: var(--texto-mutado);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            gap: 5px;
+            transition: color 0.2s;
+        }
+
+        .nav-item.active { color: var(--cor-primaria); }
+        .nav-item .icon { width: 22px; height: 22px; }
+    
+        /* --- ESTILOS DO HISTÓRICO --- */
+        .history-tabs-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+        .history-tab-btn {
+            background: var(--bg-input);
+            color: var(--texto-mutado);
+            border: 1px solid var(--borda);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            flex: 1;
+            text-align: center;
+        }
+        .history-tab-btn.active {
+            background: var(--cor-primaria);
+            color: #fff;
+            border-color: var(--cor-primaria);
+        }
+        .history-list {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .history-list.active {
+            display: flex;
+        }
+        .history-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            padding: 15px;
+        }
+        .history-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--texto-mutado);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--borda);
+        }
+        .history-match-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .history-team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+        .history-team img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .history-team span {
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .history-score-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .history-bet-info {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--borda);
+            font-size: 13px;
+            color: var(--texto-mutado);
+            display: flex;
+            justify-content: space-between;
+        }
+        .history-bet-info strong {
+            color: #fff;
+        }
+        .empty-history {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--texto-mutado);
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--borda);
+        }
+
+    </style>
+</head>
+<body>
+<script>
+    // Esse script roda de forma independente e NÃO quebra o resto do seu site
+    document.addEventListener("click", function() {
+        // Aguarda 100 milissegundos para o seu script original terminar de trocar a aba
+        setTimeout(function() {
+            
+            let abaAtiva = "outra";
+            
+            // 1. Detecta qual aba está ativa verificando as classes '.active' comuns em abas
+            const secoes = document.querySelectorAll('.tab-content, section, div[id*="tab"], div[id*="content"]');
+            secoes.forEach(aba => {
+                if (aba.classList.contains('active') || aba.style.display === 'block') {
+                    if (aba.id.includes('palpite')) abaAtiva = 'palpites';
+                    if (aba.id.includes('regra')) abaAtiva = 'regras';
+                }
+            });
+
+            // Alternativa: Detecta pelo texto do botão do menu inferior que estiver ativo
+            const botaoAtivo = document.querySelector('.nav-item.active, .tab-item.active, .active');
+            if (botaoAtivo) {
+                const textoBotao = botaoAtivo.textContent.toLowerCase();
+                if (textoBotao.includes('palpite')) abaAtiva = 'palpites';
+                if (textoBotao.includes('regra')) abaAtiva = 'regras';
+            }
+
+            // 2. Mapeia os elementos dos banners (Altere os seletores se os seus nomes de classe/ID forem diferentes)
+            const bannerComum = document.querySelector('.top-banner-container') || document.getElementById('banner');
+            const carrossel = document.querySelector('.carousel-container') || document.getElementById('carrossel');
+            const bannerMaior = document.querySelector('.banner-maior') || document.getElementById('banner-maior');
+
+            // 3. Aplica as regras solicitadas
+            
+            // Banner comum: APENAS na aba palpites
+            if (bannerComum) {
+                bannerComum.style.display = (abaAtiva === 'palpites') ? 'block' : 'none';
+            }
+
+            // Carrossel: Em todas, MENOS na aba regras
+            if (carrossel) {
+                carrossel.style.display = (abaAtiva === 'regras') ? 'none' : 'block';
+            }
+
+            // Banner Maior: Em todas, MENOS na aba regras
+            if (bannerMaior) {
+                bannerMaior.style.display = (abaAtiva === 'regras') ? 'none' : 'block';
+            }
+
+        }, 100);
+    });
+
+    // Força a execução uma vez assim que o site carregar completamente
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            document.body.click(); // Simula um clique fantasma para ajustar os banners na aba inicial
+        }, 500);
+    });
+</script>
+    <div id="loading-screen">
+        <img src="logo.jpg" alt="Logo" class="loading-logo">
+    </div>
+
+    <svg style="display: none;">
+        <defs>
+            <g id="icon-ball"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></g>
+            <g id="icon-table"><path d="M5 19.25h14v1.5H5zM5 4.75h14v1.5H5zM5 9.75h14v1.5H5zM5 14.75h14v1.5H5z"/></g>
+            <g id="icon-matches"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></g>
+            <g id="icon-rank"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v3c0 2.42 1.72 4.44 4.005 4.901C7.91 15.15 9.75 16.5 12 16.5s4.09-1.35 4.995-3.599C19.28 12.44 21 10.42 21 8V7c0-1.1-.9-2-2-2zM5 10V7h2v3H5zm14 0h-2V7h2v3zM13 18h-2v3H8v1h8v-1h-3v-3z"/></g>
+            <g id="icon-rules"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></g>
+        </defs>
+    </svg>
+
+    <header>
+        <div class="logo">TheLast<span>BET</span></div>
+        <div class="auth-buttons" id="area-deslogado">
+            <button class="btn-auth btn-entrar" onclick="abrirModal('modal-login')">Entrar</button>
+            <button class="btn-auth btn-cadastrar" onclick="abrirModal('modal-cadastro')">Cadastrar</button>
+        </div>
+        <div class="user-logged-info" id="area-logado">
+            Olá, <span class="username" id="display-username">Usuário</span>
+        </div>
+    </header>
+
+    <div class="top-banner-container">
+        <img src="animacao.gif" class="top-banner-media" alt="Banner Animado">
+    </div>
+
+   <div class="carousel-container">
+            <div class="carousel-track">
+                <div class="carousel-slide">
+                    <img src="banner1.jpg" class="carousel-media" alt="Slide 1">
+                </div>
+                <div class="carousel-slide">
+                    <img src="banner2.jpg" class="carousel-media" alt="Slide 2">
+                </div>
+                <div class="carousel-slide">
+                    <img src="banner3.jpg" class="carousel-media" alt="Slide 3">
+                </div>
+                </div>
+           <div class="carousel-dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div> <div class="patrocinador-container">
+            <img src="patrocinador.png" class="patrocinador-media" alt="Nossos Patrocinadores">
+        </div>
+
+       <div id="tab-palpites" class="tab-content active">
+        <div class="section-title">Previsão dos Confrontos Oficiais</div>
+
+        <div class="date-section">
+            <div class="date-header">2 de Julho de 2026 <span>Quinta-feira</span></div>
+            
+            <div class="match-card">
+                <div class="match-info">DEZESSEIS-AVOS • 20:00 • Estádio de Toronto</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/pt.png" class="team-flag" alt="Portugal">
+                        <span>Portugal</span>
+                    </div>
+                    <div class="palpite-inputs">
+                        <input type="number" min="0" class="score-input" id="palp_pt" placeholder="-">
+                        <div class="match-vs">X</div>
+                        <input type="number" min="0" class="score-input" id="palp_hr" placeholder="-">
+                    </div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/hr.png" class="team-flag" alt="Croácia">
+                        <span>Croácia</span>
+                    </div>
+                </div>
+                <button class="btn-salvar" onclick="processarPalpite('palp_pt', 'palp_hr', 'Portugal vs Croácia')">Salvar Palpite</button>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">3 de Julho de 2026 <span>Sexta-feira</span></div>
+            
+            <div class="match-card">
+                <div class="match-info">DEZESSEIS-AVOS • 19:00 • Estádio de Miami</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/ar.png" class="team-flag" alt="Argentina">
+                        <span>Argentina</span>
+                    </div>
+                    <div class="palpite-inputs">
+                        <input type="number" min="0" class="score-input" id="palp_ar" placeholder="-">
+                        <div class="match-vs">X</div>
+                        <input type="number" min="0" class="score-input" id="palp_cv" placeholder="-">
+                    </div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/cv.png" class="team-flag" alt="Cabo Verde">
+                        <span>Cabo Verde</span>
+                    </div>
+                </div>
+                <button class="btn-salvar" onclick="processarPalpite('palp_ar', 'palp_cv', 'Argentina vs Cabo Verde')">Salvar Palpite</button>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">4 de Julho de 2026 <span>Sábado</span></div>
+            
+            <div class="match-card">
+                <div class="match-info">OITAVAS DE FINAL • 14:00 • Estádio de Houston</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/ca.png" class="team-flag" alt="Canadá">
+                        <span>Canadá</span>
+                    </div>
+                    <div class="palpite-inputs">
+                        <input type="number" min="0" class="score-input" id="palp_ca" placeholder="-">
+                        <div class="match-vs">X</div>
+                        <input type="number" min="0" class="score-input" id="palp_ma" placeholder="-">
+                    </div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/ma.png" class="team-flag" alt="Marrocos">
+                        <span>Marrocos</span>
+                    </div>
+                </div>
+                <button class="btn-salvar" onclick="processarPalpite('palp_ca', 'palp_ma', 'Canadá vs Marrocos')">Salvar Palpite</button>
+            </div>
+
+            <div class="match-card">
+                <div class="match-info">OITAVAS DE FINAL • 18:00 • Estádio da Filadélfia</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/py.png" class="team-flag" alt="Paraguai">
+                        <span>Paraguai</span>
+                    </div>
+                    <div class="palpite-inputs">
+                        <input type="number" min="0" class="score-input" id="palp_py" placeholder="-">
+                        <div class="match-vs">X</div>
+                        <input type="number" min="0" class="score-input" id="palp_fr_oitavas" placeholder="-">
+                    </div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/fr.png" class="team-flag" alt="França">
+                        <span>França</span>
+                    </div>
+                </div>
+                <button class="btn-salvar" onclick="processarPalpite('palp_py', 'palp_fr_oitavas', 'Paraguai vs França')">Salvar Palpite</button>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">5 de Julho de 2026 <span>Domingo</span></div>
+            
+            <div class="match-card">
+                <div class="match-info">OITAVAS DE FINAL • 17:00 • Estádio de Nova York/Nova Jersey</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/br.png" class="team-flag" alt="Brasil">
+                        <span>Brasil</span>
+                    </div>
+                    <div class="palpite-inputs">
+                        <input type="number" min="0" class="score-input" id="palp_br" placeholder="-">
+                        <div class="match-vs">X</div>
+                        <input type="number" min="0" class="score-input" id="palp_no" placeholder="-">
+                    </div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/no.png" class="team-flag" alt="Noruega">
+                        <span>Noruega</span>
+                    </div>
+                </div>
+                <button class="btn-salvar" onclick="processarPalpite('palp_br', 'palp_no', 'Brasil vs Noruega')">Salvar Palpite</button>
+            </div>
+
+            <div class="match-card">
+                <div class="match-info">OITAVAS DE FINAL • 21:00 • Estádio da Cidade do México</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/mx.png" class="team-flag" alt="México">
+                        <span>México</span>
+                    </div>
+                    <div class="palpite-inputs">
+                        <input type="number" min="0" class="score-input" id="palp_mx" placeholder="-">
+                        <div class="match-vs">X</div>
+                        <input type="number" min="0" class="score-input" id="palp_en_oitavas" placeholder="-">
+                    </div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/en.png" class="team-flag" alt="Inglaterra">
+                        <span>Inglaterra</span>
+                    </div>
+                </div>
+                <button class="btn-salvar" onclick="processarPalpite('palp_mx', 'palp_en_oitavas', 'México vs Inglaterra')">Salvar Palpite</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-tabelas" class="tab-content">
+        <div class="section-title">Classificação Oficial Copa 2026</div>
+        
+        <div class="sticky-groups-nav" id="stickyGroupsNav">
+            <button class="group-nav-btn active" onclick="scrollParaGrupo('grupo-a')">Grupo A</button>
+            <button class="group-nav-btn" onclick="scrollParaGrupo('grupo-b')">Grupo B</button>
+            <button class="group-nav-btn" onclick="scrollParaGrupo('grupo-c')">Grupo C</button>
+            <button class="group-nav-btn" onclick="scrollParaGrupo('grupo-d')">Grupo D</button>
+            <button class="group-nav-btn" onclick="scrollParaGrupo('grupo-e')">Grupo E</button>
+            <button class="group-nav-btn" onclick="scrollParaGrupo('grupo-f')">Grupo F</button>
+            <button class="group-nav-btn" onclick="scrollParaGrupo('grupo-g')">Grupo G</button>
+            <button class="group-nav-btn" onclick="scrollParaGrupo('grupo-h')">Grupo H</button>
+            <button class="group-nav-btn" onclick="scrollParaGrupo('grupo-i')">Grupo I</button>
+            <button class="group-nav-btn" onclick="scrollParaGrupo('grupo-j')">Grupo J</button>
+            <button class="group-nav-btn" onclick="scrollParaGrupo('grupo-k')">Grupo K</button>
+            <button class="group-nav-btn" onclick="scrollParaGrupo('grupo-l')">Grupo L</button>
+        </div>
+
+        <div class="groups-grid">
+            <div class="group-container" id="grupo-a">
+                <div class="group-header">Grupo A</div>
+                <div class="table-row header-row">
+                    <span class="col-pos">#</span><span class="col-team">Equipe</span><span class="col-p">P</span><span class="col-wdl">W-D-L</span><span class="col-gd">GD</span><span class="col-pts">Pts</span>
+                </div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">1</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/mx.png"> México</span><span class="col-p">3</span><span class="col-wdl">3-0-0</span><span class="col-gd">6</span><span class="col-pts">9</span></div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">2</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/za.png"> África do Sul</span><span class="col-p">3</span><span class="col-wdl">1-1-1</span><span class="col-gd">-1</span><span class="col-pts">4</span></div>
+                <div class="table-row"><span class="col-pos">3</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/kr.png"> República da Coreia <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">1-0-2</span><span class="col-gd">-1</span><span class="col-pts">3</span></div>
+                <div class="table-row"><span class="col-pos">4</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/cz.png"> Tchéquia <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">0-1-2</span><span class="col-gd">-4</span><span class="col-pts">1</span></div>
+            </div>
+            
+            <div class="group-container" id="grupo-b">
+                <div class="group-header">Grupo B</div>
+                <div class="table-row header-row">
+                    <span class="col-pos">#</span><span class="col-team">Equipe</span><span class="col-p">P</span><span class="col-wdl">W-D-L</span><span class="col-gd">GD</span><span class="col-pts">Pts</span>
+                </div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">1</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/ch.png"> Suíça</span><span class="col-p">3</span><span class="col-wdl">2-1-0</span><span class="col-gd">4</span><span class="col-pts">7</span></div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">2</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/ca.png"> Canadá</span><span class="col-p">3</span><span class="col-wdl">1-1-1</span><span class="col-gd">5</span><span class="col-pts">4</span></div>
+                <div class="table-row"><span class="col-pos">3</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/ba.png"> Bósnia e Herzegovina <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">1-1-1</span><span class="col-gd">-1</span><span class="col-pts">4</span></div>
+                <div class="table-row"><span class="col-pos">4</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/qa.png"> Catar <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">0-1-2</span><span class="col-gd">-8</span><span class="col-pts">1</span></div>
+            </div>
+            
+            <div class="group-container" id="grupo-c">
+                <div class="group-header">Grupo C</div>
+                <div class="table-row header-row">
+                    <span class="col-pos">#</span><span class="col-team">Equipe</span><span class="col-p">P</span><span class="col-wdl">W-D-L</span><span class="col-gd">GD</span><span class="col-pts">Pts</span>
+                </div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">1</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/br.png"> Brasil</span><span class="col-p">3</span><span class="col-wdl">2-1-0</span><span class="col-gd">6</span><span class="col-pts">7</span></div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">2</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/ma.png"> Marrocos</span><span class="col-p">3</span><span class="col-wdl">2-1-0</span><span class="col-gd">3</span><span class="col-pts">7</span></div>
+                <div class="table-row"><span class="col-pos">3</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/gb-sct.png"> Escócia <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">1-0-2</span><span class="col-gd">-3</span><span class="col-pts">3</span></div>
+                <div class="table-row"><span class="col-pos">4</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/ht.png"> Haiti <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">0-0-3</span><span class="col-gd">-6</span><span class="col-pts">0</span></div>
+            </div>
+            
+            <div class="group-container" id="grupo-d">
+                <div class="group-header">Grupo D</div>
+                <div class="table-row header-row">
+                    <span class="col-pos">#</span><span class="col-team">Equipe</span><span class="col-p">P</span><span class="col-wdl">W-D-L</span><span class="col-gd">GD</span><span class="col-pts">Pts</span>
+                </div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">1</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/us.png"> EUA</span><span class="col-p">3</span><span class="col-wdl">2-0-1</span><span class="col-gd">4</span><span class="col-pts">6</span></div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">2</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/au.png"> Austrália</span><span class="col-p">3</span><span class="col-wdl">1-1-1</span><span class="col-gd">0</span><span class="col-pts">4</span></div>
+                <div class="table-row"><span class="col-pos">3</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/py.png"> Paraguai <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">1-1-1</span><span class="col-gd">-2</span><span class="col-pts">4</span></div>
+                <div class="table-row"><span class="col-pos">4</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/tr.png"> Turquia <span class="tag-eliminado">Eliminada</span></span><span class="col-p">3</span><span class="col-wdl">1-0-2</span><span class="col-gd">-2</span><span class="col-pts">3</span></div>
+            </div>
+            
+            <div class="group-container" id="grupo-e">
+                <div class="group-header">Grupo E</div>
+                <div class="table-row header-row">
+                    <span class="col-pos">#</span><span class="col-team">Equipe</span><span class="col-p">P</span><span class="col-wdl">W-D-L</span><span class="col-gd">GD</span><span class="col-pts">Pts</span>
+                </div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">1</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/de.png"> Alemanha <span class="tag-eliminado">Eliminada</span><span class="col-p">3</span><span class="col-wdl">2-0-1</span><span class="col-gd">6</span><span class="col-pts">6</span></div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">2</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/ci.png"> Costa do Marfim</span><span class="col-p">3</span><span class="col-wdl">2-0-1</span><span class="col-gd">2</span><span class="col-pts">6</span></div>
+                <div class="table-row"><span class="col-pos">3</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/ec.png"> Equador <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">1-1-1</span><span class="col-gd">0</span><span class="col-pts">4</span></div>
+                <div class="table-row"><span class="col-pos">4</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/cw.png"> Curaçao <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">0-1-2</span><span class="col-gd">-8</span><span class="col-pts">1</span></div>
+            </div>
+            
+            <div class="group-container" id="grupo-f">
+                <div class="group-header">Grupo F</div>
+                <div class="table-row header-row">
+                    <span class="col-pos">#</span><span class="col-team">Equipe</span><span class="col-p">P</span><span class="col-wdl">W-D-L</span><span class="col-gd">GD</span><span class="col-pts">Pts</span>
+                </div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">1</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/nl.png"> Holanda<span class="tag-eliminado">Eliminada</span><span class="col-p">3</span><span class="col-wdl">2-1-0</span><span class="col-gd">6</span><span class="col-pts">7</span></div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">2</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/jp.png"> Japão<span class="tag-eliminado">Eliminada</span><span class="col-p">3</span><span class="col-wdl">1-2-0</span><span class="col-gd">4</span><span class="col-pts">5</span></div>
+                <div class="table-row"><span class="col-pos">3</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/se.png"> Suécia <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">1-1-1</span><span class="col-gd">0</span><span class="col-pts">4</span></div>
+                <div class="table-row"><span class="col-pos">4</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/tn.png"> Tunísia <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">0-0-3</span><span class="col-gd">-10</span><span class="col-pts">0</span></div>
+            </div>
+            
+            <div class="group-container" id="grupo-g">
+                <div class="group-header">Grupo G</div>
+                <div class="table-row header-row">
+                    <span class="col-pos">#</span><span class="col-team">Equipe</span><span class="col-p">P</span><span class="col-wdl">W-D-L</span><span class="col-gd">GD</span><span class="col-pts">Pts</span>
+                </div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">1</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/be.png"> Bélgica</span><span class="col-p">3</span><span class="col-wdl">1-2-0</span><span class="col-gd">4</span><span class="col-pts">5</span></div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">2</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/eg.png"> Egito</span><span class="col-p">3</span><span class="col-wdl">1-2-0</span><span class="col-gd">2</span><span class="col-pts">5</span></div>
+                <div class="table-row"><span class="col-pos">3</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/ir.png"> Irã <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">0-3-0</span><span class="col-gd">0</span><span class="col-pts">3</span></div>
+                <div class="table-row"><span class="col-pos">4</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/nz.png"> Nova Zelândia <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">0-1-2</span><span class="col-gd">-6</span><span class="col-pts">1</span></div>
+            </div>
+            
+            <div class="group-container" id="grupo-h">
+                <div class="group-header">Grupo H</div>
+                <div class="table-row header-row">
+                    <span class="col-pos">#</span><span class="col-team">Equipe</span><span class="col-p">P</span><span class="col-wdl">W-D-L</span><span class="col-gd">GD</span><span class="col-pts">Pts</span>
+                </div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">1</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/es.png"> Espanha</span><span class="col-p">3</span><span class="col-wdl">2-1-0</span><span class="col-gd">5</span><span class="col-pts">7</span></div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">2</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/cv.png"> Cabo Verde</span><span class="col-p">3</span><span class="col-wdl">0-3-0</span><span class="col-gd">0</span><span class="col-pts">3</span></div>
+                <div class="table-row"><span class="col-pos">3</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/uy.png"> Uruguay <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">0-2-1</span><span class="col-gd">-1</span><span class="col-pts">2</span></div>
+                <div class="table-row"><span class="col-pos">4</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/sa.png"> Arábia Saudita <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">0-2-1</span><span class="col-gd">-4</span><span class="col-pts">2</span></div>
+            </div>
+            
+            <div class="group-container" id="grupo-i">
+                <div class="group-header">Grupo I</div>
+                <div class="table-row header-row">
+                    <span class="col-pos">#</span><span class="col-team">Equipe</span><span class="col-p">P</span><span class="col-wdl">W-D-L</span><span class="col-gd">GD</span><span class="col-pts">Pts</span>
+                </div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">1</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/fr.png"> França</span><span class="col-p">3</span><span class="col-wdl">3-0-0</span><span class="col-gd">8</span><span class="col-pts">9</span></div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">2</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/no.png"> Noruega</span><span class="col-p">3</span><span class="col-wdl">2-0-1</span><span class="col-gd">1</span><span class="col-pts">6</span></div>
+                <div class="table-row"><span class="col-pos">3</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/sn.png"> Senegal <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">1-0-2</span><span class="col-gd">2</span><span class="col-pts">3</span></div>
+                <div class="table-row"><span class="col-pos">4</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/iq.png"> Iraque <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">0-0-3</span><span class="col-gd">-11</span><span class="col-pts">0</span></div>
+            </div>
+            
+            <div class="group-container" id="grupo-j">
+                <div class="group-header">Grupo J</div>
+                <div class="table-row header-row">
+                    <span class="col-pos">#</span><span class="col-team">Equipe</span><span class="col-p">P</span><span class="col-wdl">W-D-L</span><span class="col-gd">GD</span><span class="col-pts">Pts</span>
+                </div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">1</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/ar.png"> Argentina</span><span class="col-p">2</span><span class="col-wdl">2-0-0</span><span class="col-gd">5</span><span class="col-pts">6</span></div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">2</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/at.png"> Áustria</span><span class="col-p">2</span><span class="col-wdl">1-0-1</span><span class="col-gd">0</span><span class="col-pts">3</span></div>
+                <div class="table-row"><span class="col-pos">3</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/dz.png"> Argélia <span class="tag-eliminado">*</span></span><span class="col-p">2</span><span class="col-wdl">1-0-1</span><span class="col-gd">-2</span><span class="col-pts">3</span></div>
+                <div class="table-row"><span class="col-pos">4</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/jo.png"> Jordânia <span class="tag-eliminado">*</span></span><span class="col-p">2</span><span class="col-wdl">0-0-2</span><span class="col-gd">-3</span><span class="col-pts">0</span></div>
+            </div>
+            
+            <div class="group-container" id="grupo-k">
+                <div class="group-header">Grupo K</div>
+                <div class="table-row header-row">
+                    <span class="col-pos">#</span><span class="col-team">Equipe</span><span class="col-p">P</span><span class="col-wdl">W-D-L</span><span class="col-gd">GD</span><span class="col-pts">Pts</span>
+                </div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">1</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/co.png"> Colômbia</span><span class="col-p">2</span><span class="col-wdl">2-0-0</span><span class="col-gd">3</span><span class="col-pts">6</span></div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">2</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/pt.png"> Portugal</span><span class="col-p">2</span><span class="col-wdl">1-1-0</span><span class="col-gd">5</span><span class="col-pts">4</span></div>
+                <div class="table-row"><span class="col-pos">3</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/cd.png"> República Democrática... <span class="tag-eliminado">*</span></span><span class="col-p">2</span><span class="col-wdl">0-1-1</span><span class="col-gd">-1</span><span class="col-pts">1</span></div>
+                <div class="table-row"><span class="col-pos">4</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/uz.png"> Uzbequistão <span class="tag-eliminado"></span></span><span class="col-p">2</span><span class="col-wdl">0-0-2</span><span class="col-gd">-7</span><span class="col-pts">0</span></div>
+            </div>
+            
+            <div class="group-container" id="grupo-l">
+                <div class="group-header">Grupo L</div>
+                <div class="table-row header-row">
+                    <span class="col-pos">#</span><span class="col-team">Equipe</span><span class="col-p">P</span><span class="col-wdl">W-D-L</span><span class="col-gd">GD</span><span class="col-pts">Pts</span>
+                </div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">1</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/en.png"> Inglaterra</span><span class="col-p">3</span><span class="col-wdl">2-1-0</span><span class="col-gd">4</span><span class="col-pts">7</span></div>
+                <div class="table-row"><span class="col-pos" style="color:#10b981;">2</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/hr.png"> Croácia</span><span class="col-p">3</span><span class="col-wdl">2-0-1</span><span class="col-gd">0</span><span class="col-pts">6</span></div>
+                <div class="table-row"><span class="col-pos">3</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/gh.png"> Gana <span class="tag-eliminado">*</span></span><span class="col-p">3</span><span class="col-wdl">1-1-1</span><span class="col-gd">0</span><span class="col-pts">4</span></div>
+                <div class="table-row"><span class="col-pos">4</span><span class="col-team"><img class="table-flag" src="https://flagcdn.com/w40/pa.png"> Panamá <span class="tag-eliminado">Eliminada</span></span><span class="col-p">3</span><span class="col-wdl">0-0-3</span><span class="col-gd">-4</span><span class="col-pts">0</span></div>
+            </div>
+        </div>
+    </div>
+
+ <div id="tab-partidas" class="tab-content">
+        <div class="section-title">Partidas da Copa do Mundo 2026</div>
+
+        <div class="date-section">
+            <div class="date-header">Quinta-feira, 2 de Julho <span>Resultados</span></div>
+            
+            <div class="match-card">
+                <div class="match-info">ENCERRADO • DEZESSEIS-AVOS • Estádio de Los Angeles</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/es.png" class="team-flag" alt="Espanha">
+                        <span>Espanha</span>
+                    </div>
+                    <div class="match-score">3</div>
+                    <div class="match-vs">-</div>
+                    <div class="match-score">0</div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/at.png" class="team-flag" alt="Áustria">
+                        <span>Áustria</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-info">DEZESSEIS-AVOS • Estádio de Toronto</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/pt.png" class="team-flag" alt="Portugal">
+                        <span>Portugal</span>
+                    </div>
+                    <div class="match-vs">20:00</div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/hr.png" class="team-flag" alt="Croácia">
+                        <span>Croácia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">Sexta-feira, 3 de Julho</div>
+            
+            <div class="match-card">
+                <div class="match-info">DEZESSEIS-AVOS • BC Place Vancouver</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/ch.png" class="team-flag" alt="Suíça">
+                        <span>Suíça</span>
+                    </div>
+                    <div class="match-vs">00:00</div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/dz.png" class="team-flag" alt="Argélia">
+                        <span>Argélia</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-info">DEZESSEIS-AVOS • Estádio de Dallas</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/au.png" class="team-flag" alt="Austrália">
+                        <span>Austrália</span>
+                    </div>
+                    <div class="match-vs">15:00</div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/eg.png" class="team-flag" alt="Egito">
+                        <span>Egito</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-info">DEZESSEIS-AVOS • Estádio de Miami</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/ar.png" class="team-flag" alt="Argentina">
+                        <span>Argentina</span>
+                    </div>
+                    <div class="match-vs">19:00</div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/cv.png" class="team-flag" alt="Cabo Verde">
+                        <span>Cabo Verde</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-info">DEZESSEIS-AVOS • Estádio de Kansas City</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/co.png" class="team-flag" alt="Colômbia">
+                        <span>Colômbia</span>
+                    </div>
+                    <div class="match-vs">22:30</div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/gh.png" class="team-flag" alt="Gana">
+                        <span>Gana</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">Sábado, 4 de Julho</div>
+            
+            <div class="match-card">
+                <div class="match-info">OITAVAS DE FINAL • Estádio de Houston</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/ca.png" class="team-flag" alt="Canadá">
+                        <span>Canadá</span>
+                    </div>
+                    <div class="match-vs">14:00</div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/ma.png" class="team-flag" alt="Marrocos">
+                        <span>Marrocos</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-info">OITAVAS DE FINAL • Estádio da Filadélfia</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/py.png" class="team-flag" alt="Paraguai">
+                        <span>Paraguai</span>
+                    </div>
+                    <div class="match-vs">18:00</div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/fr.png" class="team-flag" alt="França">
+                        <span>França</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">Domingo, 5 de Julho</div>
+            
+            <div class="match-card">
+                <div class="match-info">OITAVAS DE FINAL • Estádio de Nova York/Nova Jersey</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/br.png" class="team-flag" alt="Brasil">
+                        <span>Brasil</span>
+                    </div>
+                    <div class="match-vs">17:00</div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/no.png" class="team-flag" alt="Noruega">
+                        <span>Noruega</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-info">OITAVAS DE FINAL • Estádio da Cidade do México</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/mx.png" class="team-flag" alt="México">
+                        <span>México</span>
+                    </div>
+                    <div class="match-vs">21:00</div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/en.png" class="team-flag" alt="Inglaterra">
+                        <span>Inglaterra</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">Segunda-feira, 6 de Julho</div>
+            
+            <div class="match-card">
+                <div class="match-info">OITAVAS DE FINAL • Estádio de Dallas</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                    <div class="match-vs">16:00</div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/es.png" class="team-flag" alt="Espanha">
+                        <span>Espanha</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-info">OITAVAS DE FINAL • Estádio de Seattle</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/us.png" class="team-flag" alt="EUA">
+                        <span>EUA</span>
+                    </div>
+                    <div class="match-vs">21:00</div>
+                    <div class="team">
+                        <img src="https://flagcdn.com/w80/be.png" class="team-flag" alt="Bélgica">
+                        <span>Bélgica</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">Terça-feira, 7 de Julho</div>
+            
+            <div class="match-card">
+                <div class="match-info">OITAVAS DE FINAL • Estádio de Atlanta</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                    <div class="match-vs">13:00</div>
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-info">OITAVAS DE FINAL • BC Place Vancouver</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                    <div class="match-vs">17:00</div>
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">Quinta-feira, 9 de Julho</div>
+            
+            <div class="match-card">
+                <div class="match-info">QUARTAS DE FINAL • Estádio de Boston</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                    <div class="match-vs">17:00</div>
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">Sexta-feira, 10 de Julho</div>
+            
+            <div class="match-card">
+                <div class="match-info">QUARTAS DE FINAL • Estádio de Los Angeles</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                    <div class="match-vs">16:00</div>
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">Sábado, 11 de Julho</div>
+            
+            <div class="match-card">
+                <div class="match-info">QUARTAS DE FINAL • Estádio de Miami</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                    <div class="match-vs">18:00</div>
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-info">QUARTAS DE FINAL • Estádio de Kansas City</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                    <div class="match-vs">22:00</div>
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">Terça-feira, 14 de Julho</div>
+            
+            <div class="match-card">
+                <div class="match-info">SEMIFINAIS • Estádio de Dallas</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                    <div class="match-vs">16:00</div>
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">Quarta-feira, 15 de Julho</div>
+            
+            <div class="match-card">
+                <div class="match-info">SEMIFINAIS • Estádio de Atlanta</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                    <div class="match-vs">16:00</div>
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">Sábado, 18 de Julho</div>
+            
+            <div class="match-card">
+                <div class="match-info">DISPUTA PELO TERCEIRO LUGAR • Estádio de Miami</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                    <div class="match-vs">18:00</div>
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-header">Domingo, 19 de Julho</div>
+            
+            <div class="match-card">
+                <div class="match-info">FINAL • Estádio de Nova York/Nova Jersey</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                    <div class="match-vs">16:00</div>
+                    <div class="team">
+                        <div class="team-flag" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-input); border: 2px solid var(--borda); border-radius: 50%; width: 32px; height: 32px; margin-bottom: 8px; font-weight: bold; color: var(--texto-mutado);">?</div>
+                        <span>A definir</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+
+    <div id="tab-ranking" class="tab-content">
+        <div class="section-title">Histórico de Palpites</div>
+        
+        <div class="history-tabs-container">
+            <button class="history-tab-btn active" onclick="switchHistoryTab('em-aberto')">Em aberto</button>
+            <button class="history-tab-btn" onclick="switchHistoryTab('finalizados')">Finalizados</button>
+        </div>
+
+        <div id="history-em-aberto" class="history-list active">
+            <!-- Palpites em aberto serão renderizados aqui -->
+        </div>
+
+        <div id="history-finalizados" class="history-list">
+            <!-- Palpites finalizados serão renderizados aqui -->
+        </div>
+    </div>
+
+    <div id="tab-regras" class="tab-content">
+        <div class="section-title">Diretrizes do Jogo</div>
+        <div class="group-container" style="line-height: 1.6; font-size: 14px; display: flex; flex-direction: column; gap: 10px;">
+            <p>🎯 <strong>Placar Exato:</strong> Ganhe 25 pontos se prever os gols exatos.</p>
+            <p>⚽ <strong>Vencedor:</strong> Ganhe 10 pontos ao acertar o time vencedor.</p>
+            <p>🛡️ <strong>Segurança:</strong> Sem prêmios em dinheiro. Ambiente puramente recreativo.</p>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-cadastro">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Cadastre-se</h3>
+                <button class="btn-close-modal" onclick="fecharModal('modal-cadastro')">&times;</button>
+            </div>
+            <form onsubmit="realizarCadastro(event)">
+                <div class="form-group"><label>Nome Completo</label><input type="text" class="form-control" required></div>
+                <div class="form-group"><label>Nome de Usuário (@)</label><input type="text" id="cad-username" class="form-control" placeholder="ex: pedro_copa" required></div>
+                <div class="form-group"><label>E-mail</label><input type="email" class="form-control" required></div>
+                <div class="form-group"><label>Senha</label><input type="password" id="cad-senha" class="form-control" required></div>
+                <button type="submit" class="btn-submit">Criar Conta</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-login">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login</h3>
+                <button class="btn-close-modal" onclick="fecharModal('modal-login')">&times;</button>
+            </div>
+            <form onsubmit="realizarLogin(event)">
+                <div class="form-group"><label>Usuário</label><input type="text" id="log-username" class="form-control" required></div>
+                <div class="form-group"><label>Senha</label><input type="password" id="log-senha" class="form-control" required></div>
+                <button type="submit" class="btn-submit">Acessar</button>
+            </form>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" id="btn-nav-palpites" onclick="mudarAba('palpites')"><svg class="icon"><use href="#icon-ball"></use></svg><span>Palpites</span></button>
+        <button class="nav-item" id="btn-nav-tabelas" onclick="mudarAba('tabelas')"><svg class="icon"><use href="#icon-table"></use></svg><span>Tabelas</span></button>
+        <button class="nav-item" id="btn-nav-partidas" onclick="mudarAba('partidas')"><svg class="icon"><use href="#icon-matches"></use></svg><span>Partidas</span></button>
+        <button class="nav-item" id="btn-nav-ranking" onclick="mudarAba('ranking')"><svg class="icon"><use href="#icon-rank"></use></svg><span>Histórico</span></button>
+        <button class="nav-item" id="btn-nav-regras" onclick="mudarAba('regras')"><svg class="icon"><use href="#icon-rules"></use></svg><span>Regras</span></button>
+    </nav>
+
+    <script>
+// =======================================================
+        // SISTEMA DO CARROSSEL REFEITO (AUTOMÁTICO 7s + SWIPE MANUAL)
+        // =======================================================
+        let fixIndexCarrossel = 0;
+        const trackCarrossel = document.querySelector('.carousel-track');
+        const slidesCarrossel = document.querySelectorAll('.carousel-slide');
+        const dotsContCarrossel = document.querySelector('.carousel-dots');
+        let timerCarrossel = null;
+
+        // Cria os indicadores inferiores dinamicamente baseando-se na quantidade real de imagens
+        function renderizarPontosCarrossel() {
+            if (!dotsContCarrossel || slidesCarrossel.length === 0) return;
+            dotsContCarrossel.innerHTML = ''; 
+            slidesCarrossel.forEach((_, indice) => {
+                const ponto = document.createElement('div');
+                ponto.classList.add('dot');
+                if (indice === 0) ponto.classList.add('active');
+                ponto.addEventListener('click', () => {
+                    navegarParaSlide(indice);
+                    resetarContadorCarrossel();
+                });
+                dotsContCarrossel.appendChild(ponto);
+            });
+        }
+
+        function reposicionarTrack() {
+            if (!trackCarrossel || slidesCarrossel.length === 0) return;
+            // Deslocamento horizontal baseado em porcentagem pura (100% por slide)
+            trackCarrossel.style.transform = `translateX(-${fixIndexCarrossel * 100}%)`;
+            
+            // Atualiza o estado visual do ponto ativo
+            const todosOsPontos = document.querySelectorAll('.carousel-dots .dot');
+            todosOsPontos.forEach((ponto, indice) => {
+                if (indice === fixIndexCarrossel) {
+                    ponto.classList.add('active');
+                } else {
+                    ponto.classList.remove('active');
+                }
+            });
+        }
+
+        function navegarParaSlide(indice) {
+            if (slidesCarrossel.length === 0) return;
+            if (indice >= slidesCarrossel.length) {
+                fixIndexCarrossel = 0;
+            } else if (indice < 0) {
+                fixIndexCarrossel = slidesCarrossel.length - 1;
+            } else {
+                fixIndexCarrossel = indice;
+            }
+            reposicionarTrack();
+        }
+
+        function avancarAutomatico() {
+            navegarParaSlide(fixIndexCarrossel + 1);
+        }
+
+        function dispararAutomato() {
+            if (slidesCarrossel.length <= 1) return; 
+            timerCarrossel = setInterval(avancarAutomatico, 7000); /* 7 segundos exatos por slide */
+        }
+
+        function resetarContadorCarrossel() {
+            clearInterval(timerCarrossel);
+            dispararAutomato();
+        }
+
+        // --- LÓGICA DO MODO MANUAL: DESLIZAR O DEDO (SWIPE) ---
+        let coordXInicial = 0;
+        let coordXFinal = 0;
+
+        if (trackCarrossel) {
+            trackCarrossel.addEventListener('touchstart', (evento) => {
+                coordXInicial = evento.changedTouches[0].screenX;
+            }, { passive: true });
+
+            trackCarrossel.addEventListener('touchend', (evento) => {
+                coordXFinal = evento.changedTouches[0].screenX;
+                analisarMovimentoDedo();
+            }, { passive: true });
+        }
+
+        function analisarMovimentoDedo() {
+            const margemMinima = 40; // Sensibilidade em pixels para detectar o deslize
+            if (coordXInicial - coordXFinal > margemMinima) {
+                // Deslizar para a esquerda avança o slide
+                navegarParaSlide(fixIndexCarrossel + 1);
+                resetarContadorCarrossel();
+            } else if (coordXFinal - coordXInicial > margemMinima) {
+                // Deslizar para a direita volta o slide
+                navegarParaSlide(fixIndexCarrossel - 1);
+                resetarContadorCarrossel();
+            }
+        }
+
+        // Inicialização limpa e isolada sem interferir nos outros escopos
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarPontosCarrossel();
+            reposicionarTrack();
+            dispararAutomato();
+        });
+        let usuarioSessao = JSON.parse(localStorage.getItem('usuario_logado')) || null;
+        let slideAtual = 0;
+        let isScrollingFromNav = false;
+        let isScrollingFromDateNav = false;
+
+        window.onload = function() {
+            verificarSessao();
+            setInterval(proximoSlide, 4000); 
+            
+            setTimeout(function() {
+                const loadingScreen = document.getElementById('loading-screen');
+                if (loadingScreen) {
+                    loadingScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingScreen.style.visibility = 'hidden';
+                    }, 500);
+                }
+            }, 5000); 
+
+            configurarObservadorGrupos();
+            configurarObservadorDatas();
+        };
+
+        function proximoSlide() {
+            slideAtual = (slideAtual + 1) % 3;
+            const track = document.getElementById('carouselTrack');
+            if(track) track.style.transform = `translateX(-${slideAtual * 100}%)`;
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((d, idx) => d.classList.toggle('active', idx === slideAtual));
+        }
+
+        function verificarSessao() {
+            if (usuarioSessao) {
+                document.getElementById('area-deslogado').style.display = 'none';
+                document.getElementById('area-logado').style.display = 'flex';
+                document.getElementById('display-username').innerText = `@${usuarioSessao.username}`;
+                document.getElementById('user-rank-row').style.display = 'flex';
+                document.getElementById('user-rank-name').innerText = `3º @${usuarioSessao.username} (Você)`;
+            }
+        }
+
+        function mudarAba(nomeAba) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${nomeAba}`).classList.add('active');
+            document.getElementById(`btn-nav-${nomeAba}`).classList.add('active');
+
+            if (nomeAba === 'tabelas') {
+                window.scrollTo(0, 0);
+                atualizarBotaoCategoriaAtivo('grupo-a');
+            }
+            if (nomeAba === 'partidas') {
+                window.scrollTo(0, 0);
+                atualizarBotaoDataAtivo('date-27-jun');
+            }
+        }
+
+        function abrirModal(id) { document.getElementById(id).style.display = 'flex'; }
+        document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', (e) => { if(e.target===m) m.style.display='none'; }));
+        function fecharModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function realizarCadastro(e) {
+            e.preventDefault();
+            const user = document.getElementById('cad-username').value.trim().replace('@','');
+            const conta = { username: user, senha: document.getElementById('cad-senha').value };
+            localStorage.setItem(`user_db_${user}`, JSON.stringify(conta));
+            localStorage.setItem('usuario_logado', JSON.stringify(conta));
+            usuarioSessao = conta;
+            fecharModal('modal-cadastro');
+            verificarSessao();
+        }
+
+        function realizarLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('log-username').value.trim().replace('@','');
+            const dados = JSON.parse(localStorage.getItem(`user_db_${user}`));
+            if (dados && dados.senha === document.getElementById('log-senha').value) {
+                localStorage.setItem('usuario_logado', JSON.stringify(dados));
+                usuarioSessao = dados;
+                fecharModal('modal-login');
+                verificarSessao();
+            } else {
+                alert("Credenciais incorretas.");
+            }
+        }
+
+        function processarPalpite(t1, t2, confronto) {
+            if (!usuarioSessao) { 
+                alert("Por favor, faça o Login ou Cadastre-se para registrar seus palpites."); 
+                abrirModal('modal-login'); 
+                return; 
+            }
+            const g1 = document.getElementById(t1).value;
+            const g2 = document.getElementById(t2).value;
+            if(g1 === "" || g2 === "") { 
+                alert("Insira os gols antes de salvar o palpite."); 
+                return; 
+            }
+            alert(`Sucesso! Palpite registrado: ${g1} x ${g2} no confronto ${confronto}`);
+        }
+
+        function scrollParaGrupo(idGrupo) {
+            isScrollingFromNav = true;
+            const elemento = document.getElementById(idGrupo);
+            if (elemento) {
+                elemento.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                atualizarBotaoCategoriaAtivo(idGrupo);
+            }
+            setTimeout(() => {
+                isScrollingFromNav = false;
+            }, 800);
+        }
+
+        function atualizarBotaoCategoriaAtivo(idGrupo) {
+            const botoes = document.querySelectorAll('#stickyGroupsNav .group-nav-btn');
+            const barraNav = document.getElementById('stickyGroupsNav');
+            
+            botoes.forEach(btn => {
+                if (btn.getAttribute('onclick').includes(idGrupo)) {
+                    btn.classList.add('active');
+                    if (barraNav) {
+                        const esquerdoBotao = btn.offsetLeft;
+                        const larguraBotao = btn.offsetWidth;
+                        const larguraBarra = barraNav.offsetWidth;
+                        barraNav.scrollTo({
+                            left: esquerdoBotao - (larguraBarra / 2) + (larguraBotao / 2),
+                            behavior: 'smooth'
+                        });
+                    }
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        function configurarObservadorGrupos() {
+            const opcoes = {
+                root: null,
+                rootMargin: '-130px 0px -60% 0px', 
+                threshold: 0
+            };
+
+            const observador = new IntersectionObserver((entries) => {
+                if (isScrollingFromNav) return; 
+
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        atualizarBotaoCategoriaAtivo(entry.target.id);
+                    }
+                });
+            }, opcoes);
+
+            document.querySelectorAll('.group-container').forEach(grupo => {
+                observador.observe(grupo);
+            });
+        }
+
+        /* --- SCRIPT AUXILIAR DO NOVO SISTEMA DE PARTIDAS --- */
+        function scrollParaData(idData) {
+            isScrollingFromDateNav = true;
+            const elemento = document.getElementById(idData);
+            if (elemento) {
+                elemento.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                atualizarBotaoDataAtivo(idData);
+            }
+            setTimeout(() => {
+                isScrollingFromDateNav = false;
+            }, 800);
+        }
+
+        function atualizarBotaoDataAtivo(idData) {
+            const botoes = document.querySelectorAll('#stickyDatesNav .group-nav-btn');
+            const barraNav = document.getElementById('stickyDatesNav');
+            
+            botoes.forEach(btn => {
+                if (btn.getAttribute('onclick').includes(idData)) {
+                    btn.classList.add('active');
+                    if (barraNav) {
+                        const esquerdoBotao = btn.offsetLeft;
+                        const larguraBotao = btn.offsetWidth;
+                        const larguraBarra = barraNav.offsetWidth;
+                        barraNav.scrollTo({
+                            left: esquerdoBotao - (larguraBarra / 2) + (larguraBotao / 2),
+                            behavior: 'smooth'
+                        });
+                    }
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        function configurarObservadorDatas() {
+            const opcoes = {
+                root: null,
+                rootMargin: '-130px 0px -60% 0px', 
+                threshold: 0
+            };
+
+            const observador = new IntersectionObserver((entries) => {
+                if (isScrollingFromDateNav) return; 
+
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        atualizarBotaoDataAtivo(entry.target.id);
+                    }
+                });
+            }, opcoes);
+
+            document.querySelectorAll('.match-day-section').forEach(secao => {
+                observador.observe(secao);
+            });
+        }
+    </script>
+
+    <!-- --- RODAPÉ TheLast BET --- -->
+    <style>
+        .TheLast-footer {
+            background-color: #0c0c12;
+            border-top: 1px solid #262636;
+            color: #8c8c9e;
+            font-size: 12px;
+            padding: 30px 16px 110px 16px;
+            text-align: center;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        .footer-brand {
+            font-size: 22px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-brand span {
+            color: #e20646;
+        }
+        .footer-text {
+            line-height: 1.6;
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .footer-badges {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        .footer-badge {
+            height: 24px;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+            object-fit: contain;
+        }
+        .footer-badge:hover {
+            opacity: 1;
+        }
+        .footer-badge.age-rating {
+            height: 28px;
+            font-weight: bold;
+            border: 2px solid #8c8c9e;
+            border-radius: 50%;
+            width: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .footer-links a {
+            color: #8c8c9e;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+        .footer-copyright {
+            font-size: 11px;
+            color: #52526b;
+            border-top: 1px solid #1e1e27;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+    
+        /* --- ESTILOS DO HISTÓRICO --- */
+        .history-tabs-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+        .history-tab-btn {
+            background: var(--bg-input);
+            color: var(--texto-mutado);
+            border: 1px solid var(--borda);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            flex: 1;
+            text-align: center;
+        }
+        .history-tab-btn.active {
+            background: var(--cor-primaria);
+            color: #fff;
+            border-color: var(--cor-primaria);
+        }
+        .history-list {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .history-list.active {
+            display: flex;
+        }
+        .history-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            padding: 15px;
+        }
+        .history-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--texto-mutado);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--borda);
+        }
+        .history-match-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .history-team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+        .history-team img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .history-team span {
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .history-score-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .history-bet-info {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--borda);
+            font-size: 13px;
+            color: var(--texto-mutado);
+            display: flex;
+            justify-content: space-between;
+        }
+        .history-bet-info strong {
+            color: #fff;
+        }
+        .empty-history {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--texto-mutado);
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--borda);
+        }
+
+    </style>
+
+    <footer class="TheLast-footer">
+        <div class="footer-brand">TheLast<span>Bet</span></div>
+        <p class="footer-text">
+            A TheLast Bet é uma plataforma de entretenimento online dedicada a palpites esportivos e simulações. 
+            O jogo pode ser viciante, por favor jogue de forma responsável e consciente.
+        </p>
+        
+        <div class="footer-badges">
+            <!-- Provedores de Plataforma e Selos de Segurança -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/Pragmatic_Play_Logo.svg" alt="Pragmatic Play" class="footer-badge" style="height: 18px;">
+            <img src="https://upload.wikimedia.org/wikipedia/pt/b/b9/PG_Soft_logo.png" alt="PG Soft" class="footer-badge" style="height: 22px; filter: grayscale(100%) invert(100%);">
+            <span class="footer-badge age-rating">+18</span>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Gambling_Commission.svg" alt="Gambling Commission" class="footer-badge" style="height: 26px; filter: grayscale(100%) invert(100%);">
+        </div>
+
+        <div class="footer-links">
+            <a href="#">Termos e Condições</a>
+            <a href="#">Política de Privacidade</a>
+            <a href="#">Jogo Responsável</a>
+            <a href="#">Suporte</a>
+        </div>
+
+        <div class="footer-copyright">
+            &copy; 2026 Saldanha Bet. Todos os direitos reservados.
+        </div>
+    </footer>
+
+</body>
+</html
